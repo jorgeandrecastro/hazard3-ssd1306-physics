@@ -32,10 +32,39 @@ See the [CHANGELOG.md](CHANGELOG.md) for release notes (version 0.4.0).
 
 ```toml
 [dependencies]
-hazard3-ssd1306-physics = "0.6"
-embedded-trig-f32 = "0.3"
+hazard3-ssd1306-physics = { version = "0.7", default-features = false, features = ["riscv"] }
+embedded-trig-f32 = "0.4"
 embedded-hal-async = "1.0"
 ```
+
+### Hazard3 RISC-V backend
+
+The default backend for Hazard3 RISC-V applications disables default features
+and selects `riscv` consistently across the physics, 3D, graphics, and
+SSD1306 driver crates:
+
+```toml
+[dependencies]
+hazard3-ssd1306-physics = { version = "0.7", default-features = false, features = ["riscv"] }
+hazard3-ssd1306-3d = { version = "0.3", default-features = false, features = ["riscv"] }
+hazard3-ssd1306-graphics = { version = "0.3", default-features = false, features = ["riscv"] }
+hazard3-ssd1306 = { version = "0.8", default-features = false, features = ["riscv"] }
+```
+
+### Embassy ARM backend
+
+For Embassy on ARM, disable defaults and select `arm` consistently on this
+crate and on direct graphics and driver dependencies:
+
+```toml
+[dependencies]
+hazard3-ssd1306-physics = { version = "0.7", default-features = false, features = ["arm"] }
+hazard3-ssd1306-3d = { version = "0.3", default-features = false, features = ["arm"] }
+hazard3-ssd1306-graphics = { version = "0.3", default-features = false, features = ["arm"] }
+hazard3-ssd1306 = { version = "0.8", default-features = false, features = ["arm"] }
+```
+
+Do not enable both `riscv` and `arm` in the same build.
 
 For async application setup and display initialization, see the [Hazard3 project](https://github.com/jorgeandrecastro/Hazard3).
 

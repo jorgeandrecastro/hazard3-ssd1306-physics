@@ -3,10 +3,16 @@
 version = 4
 
 [[package]]
-name = "cfg-if"
-version = "1.0.4"
+name = "byteorder"
+version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+
+[[package]]
+name = "cfg-if"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "critical-section"
@@ -21,6 +27,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d4b8a88685455ed29a21542a33abd9cb6510b6b129abadabdcef0f4c55bc8f61"
 dependencies = [
  "litrs",
+]
+
+[[package]]
+name = "embassy-sync"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7bbd85cf5a5ae56bdf26f618364af642d1d0a4e245cdd75cd9aabda382f65a81"
+dependencies = [
+ "cfg-if",
+ "critical-section",
+ "embedded-io-async",
+ "futures-core",
+ "futures-sink",
+ "heapless",
 ]
 
 [[package]]
@@ -49,6 +69,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "embedded-f32-sqrt"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1fb45ffa2451b2b2b68f3b97bf16e42c2ae25bb642f08ce772fe53a4c47f4f84"
+
+[[package]]
 name = "embedded-hal"
 version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -74,37 +100,168 @@ dependencies = [
 ]
 
 [[package]]
+name = "embedded-io"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9eb1aa714776b75c7e67e1da744b81a129b3ff919c8712b5e1b32252c1f07cc7"
+
+[[package]]
+name = "embedded-io-async"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2564b9f813c544241430e147d8bc454815ef9ac998878d30cc3055449f7fd4c0"
+dependencies = [
+ "embedded-io",
+]
+
+[[package]]
+name = "embedded-matrix"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1e9de6439949d6dd0401c99d1c83d85a8e2024462c576cc57e882a965e72b7cc"
+
+[[package]]
+name = "embedded-trig-f32"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c70d5158b479b56dd85b7f74a4c7e23e6ef60e54a692843b4c9d1480297291e8"
+dependencies = [
+ "embedded-f32-sqrt",
+]
+
+[[package]]
+name = "embedded-vector"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "16cd50b370e58a23b568d22bc6215877764a0df57ec330b6a3d320f22ad8c8a7"
+dependencies = [
+ "embedded-f32-sqrt",
+]
+
+[[package]]
 name = "futures-core"
 version = "0.3.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7e3450815272ef58cec6d564423f6e755e25379b217b0bc688e295ba24df6b1d"
 
 [[package]]
-name = "hazard3-ssd1306"
-version = "0.7.4"
+name = "futures-sink"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "336aaebca55c0f690428db7d30dd09feea0cffbc4a2d5a60ff8b5ec3387431a7"
+checksum = "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
+
+[[package]]
+name = "hash32"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606"
 dependencies = [
+ "byteorder",
+]
+
+[[package]]
+name = "hazard3-ssd1306"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d1b5d5676418020ec6e961ebd30c7797a4db7c5c4c76075d7ed3ac9a4c46246"
+dependencies = [
+ "embassy-sync",
+ "embassy-time",
+ "embedded-hal 1.0.0",
+ "embedded-hal-async",
+ "hazard3-sync",
+ "hazard3-time",
+ "hazard3-time-driver",
+]
+
+[[package]]
+name = "hazard3-ssd1306-3d"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1785b37e2d9ac73e1a7c346e6840fb246ff465667000c1a56219df49ee6830c5"
+dependencies = [
+ "embassy-sync",
  "embassy-time",
  "embedded-hal-async",
+ "embedded-matrix",
+ "embedded-trig-f32",
+ "embedded-vector",
+ "hazard3-ssd1306-graphics",
+ "hazard3-sync",
+ "hazard3-time",
+ "hazard3-time-driver",
 ]
 
 [[package]]
 name = "hazard3-ssd1306-graphics"
-version = "0.2.4"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d38c635aa2db633a2e28d7e40b86dfc20414d35ce63bf2eb7f3712c7937d1c70"
+checksum = "3cca7ecef01704566e57e56448f158bf915ba37012eeeb2990b50a8c0c139483"
 dependencies = [
+ "embassy-sync",
+ "embassy-time",
  "embedded-hal-async",
  "hazard3-ssd1306",
+ "hazard3-sync",
+ "hazard3-time",
+ "hazard3-time-driver",
 ]
 
 [[package]]
 name = "hazard3-ssd1306-physics"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "embedded-hal-async",
+ "hazard3-ssd1306",
+ "hazard3-ssd1306-3d",
  "hazard3-ssd1306-graphics",
+]
+
+[[package]]
+name = "hazard3-sync"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4550f34115cca1ccafcbb0b8a942cd2f1c695a04784605e6b7572dc3a10ba819"
+dependencies = [
+ "critical-section",
+ "embedded-io-async",
+ "futures-core",
+ "futures-sink",
+ "heapless",
+]
+
+[[package]]
+name = "hazard3-time"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "726e354884105ab441ce2b4fac55592ac9004ae0f1b45b57d941d10ade6ffed0"
+dependencies = [
+ "critical-section",
+ "document-features",
+ "embedded-hal 0.2.7",
+ "embedded-hal 1.0.0",
+ "embedded-hal-async",
+ "futures-core",
+ "hazard3-time-driver",
+]
+
+[[package]]
+name = "hazard3-time-driver"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "97c6a061b0f823a1c8d9aada98b05c9a9ff54d9d0cba884261be882819e9eafb"
+dependencies = [
+ "document-features",
+]
+
+[[package]]
+name = "heapless"
+version = "0.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
+dependencies = [
+ "hash32",
+ "stable_deref_trait",
 ]
 
 [[package]]
@@ -127,6 +284,12 @@ name = "nb"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8d5439c4ad607c3c23abf66de8c8bf57ba8adcd1f129e699851a6e43935d339d"
+
+[[package]]
+name = "stable_deref_trait"
+version = "1.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
 name = "void"

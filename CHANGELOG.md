@@ -7,6 +7,22 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ---
 
+## [0.7.0] — 2026-12-02
+
+### Added
+
+- Added explicit Hazard3 RISC-V and Embassy ARM backend dependency examples.
+- Documented consistent `riscv` / `arm` feature selection for the 3D engine,
+  graphics layer, and SSD1306 driver.
+
+### Changed
+
+- Updated direct dependencies to `hazard3-ssd1306-3d` 0.3,
+  `hazard3-ssd1306-graphics` 0.3, and `hazard3-ssd1306` 0.8.
+- Disabled dependency defaults and selected the RISC-V backend explicitly.
+
+---
+
 ## [0.4.0]
 
 ### Changed

@@ -1,19 +1,40 @@
 [package]
 name          = "hazard3-ssd1306-physics"
-version       = "0.6.1"
+version       = "0.7.0"
 edition       = "2024"
 authors       = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
 license       = "GPL-2.0-or-later"
-description   = "Dessins 2D no_std pour objets physiques (bras robotique, pendule, ressort-masse, boussole, engrenages,piston) sur OLED SSD1306 128×64"
+description   = "no_std 2D drawings of physical objects for SSD1306 128×64 OLED displays, with RISC-V and ARM support"
 repository    = "https://github.com/jorgeandrecastro/hazard3-ssd1306-physics"
 documentation = "https://docs.rs/hazard3-ssd1306-physics"
 readme        = "README.md"
 keywords      = ["embedded", "no-std", "oled", "ssd1306", "robotics"]
 categories    = ["embedded", "no-std", "graphics"]
 
+[features]
+default = ["riscv"]
+riscv = [
+    "dep:hazard3-ssd1306-3d",
+    "dep:hazard3-ssd1306",
+    "dep:hazard3-ssd1306-graphics",
+    "hazard3-ssd1306-3d/riscv",
+    "hazard3-ssd1306/riscv",
+    "hazard3-ssd1306-graphics/riscv",
+]
+arm = [
+    "dep:hazard3-ssd1306-3d",
+    "dep:hazard3-ssd1306",
+    "dep:hazard3-ssd1306-graphics",
+    "hazard3-ssd1306-3d/arm",
+    "hazard3-ssd1306/arm",
+    "hazard3-ssd1306-graphics/arm",
+]
+
 [dependencies]
-hazard3-ssd1306-graphics = "0.2"
-embedded-hal-async       = "1.0"
+hazard3-ssd1306-3d = { version = "0.3", default-features = false, optional = true }
+hazard3-ssd1306-graphics = { version = "0.3", default-features = false, optional = true }
+hazard3-ssd1306 = { version = "0.8", default-features = false, optional = true }
+embedded-hal-async = "1.0"
 
 [profile.release]
 opt-level     = "z"
